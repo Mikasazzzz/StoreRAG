@@ -82,8 +82,8 @@ jobs:
         run: |
           set -o pipefail
           if ! python -m alembic upgrade head 2>&1 | tee /tmp/alembic.log; then
-            echo "::error::alembic upgrade head failed. Log tail:"
-            tail -40 /tmp/alembic.log | sed 's/^/  /'
+            DIAG=$(tail -30 /tmp/alembic.log | tr '\n' '|' | cut -c1-3000)
+            echo "::error::alembic upgrade head failed. Log tail: $DIAG"
             exit 1
           fi
 
