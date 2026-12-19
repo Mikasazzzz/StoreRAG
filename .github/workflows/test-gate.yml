@@ -79,7 +79,13 @@ jobs:
         run: python -c "import torch; assert '+cpu' in torch.__version__, torch.__version__"
 
       - name: Apply database migrations
-        run: python -m alembic upgrade head
+        run: |
+          set -o pipefail
+          if ! python -m alembic upgrade head 2>&1 | tee /tmp/alembic.log; then
+            echo "::error::alembic upgrade head failed. Log tail:"
+            tail -40 /tmp/alembic.log | sed 's/^/  /'
+            exit 1
+          fi
 
       - name: Run test gate
         run: |
