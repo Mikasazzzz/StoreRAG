@@ -90,10 +90,15 @@ jobs:
       - name: Run test gate
         run: |
           # 27 个 live 测试需显式 opt-in 的外部服务，默认跳过。
-          python scripts/run_test_gate.py \
+          set -o pipefail
+          if ! python scripts/run_test_gate.py \
             --min-tests 130 \
             --max-skipped 27 \
-            --report ".runtime/test-results/pytest-${{ matrix.python-version }}.xml"
+            --report ".runtime/test-results/pytest-${{ matrix.python-version }}.xml" 2>&1 | tee /tmp/gate.log; then
+            DIAG=$(grep -E "FAILED|ERROR|failed|error|断言|assert|测试汇总|门禁" /tmp/gate.log | tail -30 | tr '\n' '|' | cut -c1-3000)
+            echo "::error::test gate failed. Summary: $DIAG"
+            exit 1
+          fi
 
       - name: Upload test report
         if: always()
