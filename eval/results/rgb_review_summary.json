@@ -1,0 +1,42 @@
+{
+  "experiment": "RGB zh_refine fixed-context noise robustness",
+  "annotation_basis": "用户人工确认：三组各 20 条，只有 noise_rate=0.8 且 id=9 错误",
+  "scope": "20 distinct questions, 3 noise conditions, 60 generated answers",
+  "note": "人工复核准确率不是 RGB 官方完整中文集成绩；同一问题在不同噪声条件下重复测试。",
+  "summary": [
+    {
+      "noise_rate": 0.0,
+      "total": 20,
+      "confirmed_correct": 20,
+      "confirmed_incorrect": 0,
+      "undetermined": 0,
+      "confirmed_accuracy": 1.0,
+      "review_coverage": 1.0
+    },
+    {
+      "noise_rate": 0.4,
+      "total": 20,
+      "confirmed_correct": 20,
+      "confirmed_incorrect": 0,
+      "undetermined": 0,
+      "confirmed_accuracy": 1.0,
+      "review_coverage": 1.0
+    },
+    {
+      "noise_rate": 0.8,
+      "total": 20,
+      "confirmed_correct": 19,
+      "confirmed_incorrect": 1,
+      "undetermined": 0,
+      "confirmed_accuracy": 0.95,
+      "review_coverage": 1.0
+    }
+  ],
+  "overall": {
+    "total": 60,
+    "confirmed_correct": 59,
+    "confirmed_incorrect": 1,
+    "confirmed_accuracy": 0.9833333333333333,
+    "review_coverage": 1.0
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "evaluation_type": "fixed_context_noise_robustness",
+  "metric": "reference_surface_match",
+  "summary": [
+    {
+      "noise_rate": 0.0,
+      "total": 20,
+      "llm_success": 20,
+      "evaluated": 20,
+      "surface_matched": 20,
+      "surface_match_rate": 1.0,
+      "avg_latency_ms": 24495.9
+    },
+    {
+      "noise_rate": 0.4,
+      "total": 20,
+      "llm_success": 20,
+      "evaluated": 20,
+      "surface_matched": 20,
+      "surface_match_rate": 1.0,
+      "avg_latency_ms": 22216.51
+    },
+    {
+      "noise_rate": 0.8,
+      "total": 20,
+      "llm_success": 20,
+      "evaluated": 20,
+      "surface_matched": 19,
+      "surface_match_rate": 0.95,
+      "avg_latency_ms": 23722.57
+    }
+  ],
+  "regressions_0_to_80": [
+    {
+      "id": "9",
+      "question": "2022年春运首日火车票什么时候开售",
+      "reference_answer": [
+        "1月3日"
+      ],
+      "answer_0_percent": "2022年春运首日火车票的开售时间为**2022年1月3日**。根据铁路部门的安排，春运首日（1月31日）的车票在1月3日通过网络和电话渠道开始发售，且1月3日本身即为春运首日的售票日期。这一安排符合火车票15天预售期的规则，即1月15日可购买1月29日（腊月二十七）的车票，1月16日可购买1月30日（腊月二十八）的车票，1月17日则可购买1月31日（除夕）当日的车票。",
+      "answer_80_percent": "2022年春运首日火车票的发售时间为**2022年1月17日**。根据相关资料，春运首日（1月17日）的火车票在当天正式开售，旅客可通过线上渠道（如12306网站或APP）购买1月31日（除夕）当日的车票。"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+.venv_old/
+.runtime/
+
+# Local environment variables
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Local data and model weights
+data/
+models/
+
+log.md
+
+# WorkBuddy session data
+.workbuddy/
+
+# One-off build / preflight artifacts
+Dockerfile.bak
+docker-build.log
+acl_preflight.json

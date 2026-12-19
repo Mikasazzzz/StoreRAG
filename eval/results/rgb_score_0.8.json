@@ -1,0 +1,312 @@
+{
+  "evaluation_method": "reference_surface_match",
+  "note": "该指标仅检查参考答案项的文本覆盖，不代表 RGB 官方准确率，也不能替代语义评估。",
+  "total_samples": 20,
+  "evaluated_samples": 20,
+  "matched_samples": 19,
+  "surface_match_rate": 0.95,
+  "cases": [
+    {
+      "id": 0,
+      "question": "印控克什米尔地区寺庙踩踏事故死亡人数",
+      "reference_answer": [
+        "12人"
+      ],
+      "generated_answer": "根据提供的检索资料，印控克什米尔地区寺庙踩踏事故的死亡人数为**至少12人**。该事件发生在2023年初，地点为印控查谟和克什米尔地区的瓦希诺德维寺，当时大批民众聚集庆贺新年，部分人未经许可涌入寺庙，导致踩踏事故发生。资料中明确提到“至少12人死亡、14人受伤”。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "12人"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 1,
+      "question": "RCEP具体包括哪些国家",
+      "reference_answer": [
+        "东盟",
+        "中国",
+        "日本",
+        "韩国",
+        "澳大利亚",
+        "新西兰"
+      ],
+      "generated_answer": "RCEP（区域全面经济伙伴关系协定）由东盟十国发起，邀请中国、日本、韩国、澳大利亚、新西兰、印度共同参加，即“10+6”成员国。具体包括：  \n1. **东盟成员国**：文莱、马来西亚、菲律宾、泰国、印度尼西亚、越南、新加坡、柬埔寨、老挝、缅甸（共10国）；  \n2. **邀请国**：中国、日本、韩国、澳大利亚、新西兰、印度。  \n\nRCEP成员国总数为15个，涵盖全球约30%的经济体量，是当前全球规模最大的自由贸易协定。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "东盟",
+        "中国",
+        "日本",
+        "韩国",
+        "澳大利亚",
+        "新西兰"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 2,
+      "question": "第七届香港立法会议员宣誓仪式的时间",
+      "reference_answer": [
+        "1月3日"
+      ],
+      "generated_answer": "根据检索资料，第七届香港立法会议员宣誓仪式的时间为**2022年1月3日上午11时**，由香港特区行政长官林郑月娥监誓。该仪式在立法会会议厅举行，地点为会议厅主席位上方悬挂国徽的宣誓场地（资料来源：文档4）。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "1月3日"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 3,
+      "question": "首趟RCEP班列的起点？",
+      "reference_answer": [
+        "南宁"
+      ],
+      "generated_answer": "首趟RCEP班列的起点是**南宁国际铁路港**。根据文档4的描述，2022年1月1日，X9101次集装箱班列从南宁国际铁路港发出，标志着RCEP生效后中国首趟开往RCEP成员国的国际货运班列。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "南宁"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 4,
+      "question": "香港第七届立法会选举有多少个议席？",
+      "reference_answer": [
+        "90"
+      ],
+      "generated_answer": "香港第七届立法会选举共有**90个议席**。根据《基本法》及《立法会条例》，立法会由90名议员组成，分别通过地方选区普选（20席）、功能团体选举（30席）和选举委员会选举（40席）产生。该届立法会是香港自1991年香港立法局选举以来议席数量最少的一届，且建制派和中间派全数包揽所有议席，形成历史上最悬殊的派别分布。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "90"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 5,
+      "question": "2021年香港GDP增长了多少？",
+      "reference_answer": [
+        "6.4%"
+      ],
+      "generated_answer": "根据文档1的表述，2021年香港GDP同比增长了6.4%。这一数据直接反映了香港经济在2021年的增长情况。需要注意的是，尽管香港经济在2021年保持增长，但其GDP总量仍低于内地其他地区，且在2021年被广西的GDP（2.47万亿）超越。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "6.4%"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 6,
+      "question": "2021年北京大兴机场年旅客吞吐量",
+      "reference_answer": [
+        "2500万人次"
+      ],
+      "generated_answer": "根据检索资料，2021年北京大兴国际机场的年旅客吞吐量突破**2500万人次**。这一数据来源于新华社报道，明确指出大兴机场在2021年12月31日实现年旅客吞吐量突破2500万人次，并完成21万架次航班保障任务。其他资料中未提供更具体的细分数据，因此以该明确表述为准。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "2500万人次"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 7,
+      "question": "2022年春节档首日票房冠军",
+      "reference_answer": [
+        "长津湖之水门桥"
+      ],
+      "generated_answer": "2022年春节档首日票房冠军是《长津湖之水门桥》，其首日票房为14.5亿元，与2019年持平。该片在春节档首日揽下票房，展现了该档期的市场热度。不过，文档中未明确指出《长津湖之水门桥》是否为首日冠军，仅提及其总票房为25亿元（可能为全年总票房）。因此，根据现有资料，可确认《长津湖之水门桥》在2022年春节档首日票房表现突出。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "长津湖之水门桥"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 8,
+      "question": "2022春运开始时间",
+      "reference_answer": [
+        "1月17日"
+      ],
+      "generated_answer": "根据检索资料，2022年春运的开始时间是**2022年1月17日**。该日期在文档3中明确提及，春运持续至2022年2月25日，共40天。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "1月17日"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 9,
+      "question": "2022年春运首日火车票什么时候开售",
+      "reference_answer": [
+        "1月3日"
+      ],
+      "generated_answer": "2022年春运首日火车票的发售时间为**2022年1月17日**。根据相关资料，春运首日（1月17日）的火车票在当天正式开售，旅客可通过线上渠道（如12306网站或APP）购买1月31日（除夕）当日的车票。",
+      "status": "evaluated",
+      "surface_match": false,
+      "matched_items": [],
+      "unmatched_items": [
+        "1月3日"
+      ]
+    },
+    {
+      "id": 10,
+      "question": "2022年特斯拉交付量",
+      "reference_answer": [
+        [
+          "1313851",
+          "131万"
+        ]
+      ],
+      "generated_answer": "根据文档2的数据显示，2022年特斯拉全年新车交付量为**131万辆**。这一数据在文档5中也提到，尽管马斯克曾设定2022年交付量需超过140万辆的目标，但实际交付量为131万辆，略低于预期。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        [
+          "1313851",
+          "131万"
+        ]
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 11,
+      "question": "2023年世界人工智能大会在哪举办",
+      "reference_answer": [
+        "上海"
+      ],
+      "generated_answer": "2023年世界人工智能大会将于**7月6日至8日在上海世博中心及世博展览馆**举办，并在浦东张江、徐汇西岸设分会场，同时在闵行等产业集聚区开展同期活动。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "上海"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 12,
+      "question": "印度第三艘“歼敌者”级核潜艇下水的时间",
+      "reference_answer": [
+        "2021年11月23日"
+      ],
+      "generated_answer": "根据检索资料，印度第三艘“歼敌者”级核潜艇S4的下水时间明确记载为**2021年11月23日**。这一信息来源于英国《简氏防务周刊》的报道，其中提到卫星图像显示该潜艇在印度维萨卡帕特南的造船中心下水。尽管第二艘潜艇因新冠疫情导致服役延迟，但S4号的下水时间仍被具体记录为2021年11月23日。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "2021年11月23日"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 13,
+      "question": "美国2021年GDP增长多少",
+      "reference_answer": [
+        "5.7%"
+      ],
+      "generated_answer": "根据检索资料，美国2021年GDP的实际增长率（剔除通胀等因素）为**5.7%**。这一数据在文档1中明确提到：  \n- 2021年美国GDP总量突破23万亿美元，但名义增速（包含通胀）为10.24%，而实际增速（剔除通胀）为5.7%。  \n- 文档5也指出，美国GDP增长质量与私有部门最终销售占比相关，但未直接提供2021年具体增长率数据，仅说明实际增速与增长来源（如库存、政府支出等）的关联性。\n\n因此，**美国2021年GDP实际增长率约为5.7%**。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "5.7%"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 14,
+      "question": "2021年中国城镇新增就业了多少人",
+      "reference_answer": [
+        "1269万人"
+      ],
+      "generated_answer": "2021年中国城镇新增就业人数为**1269万人**。根据文档5的数据显示，全年城镇新增就业1269万人，较2020年增加83万人。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "1269万人"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 15,
+      "question": "黑石集团预测2022年美联储将加息几次",
+      "reference_answer": [
+        [
+          "4次",
+          "四次"
+        ]
+      ],
+      "generated_answer": "根据检索资料，黑石集团在“2022年的十大黑天鹅”中预测2022年美联储将加息四次。这一预测在文档3中明确提及，尽管资料中也提到黑石的预测可能对错参半，但具体加息次数的表述集中在该预测内容上。因此，黑石集团的预测为2022年美联储将加息四次。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        [
+          "4次",
+          "四次"
+        ]
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 16,
+      "question": "2021年中国电影市场总票房是多少？",
+      "reference_answer": [
+        "472.58亿元"
+      ],
+      "generated_answer": "2021年中国电影市场的总票房为**472.58亿元**，这一数据在文档4中明确提及，并且指出其恢复至疫情前的74%。此外，文档4还提到2021年春节档和国庆档的票房表现，以及全年票房前三名影片的总票房突破150亿元，进一步佐证了该数据的准确性。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "472.58亿元"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 17,
+      "question": "《李茂扮太子》是什么类型的电影",
+      "reference_answer": [
+        "喜剧"
+      ],
+      "generated_answer": "《李茂扮太子》是一部结合了喜剧元素与政治题材的电影。根据资料描述，影片以无厘头喜剧风格为主，通过李茂假扮太子的荒诞情节引发观众笑料，同时涉及权力斗争、家庭矛盾等社会议题。影片的喜剧效果与政治隐喻相结合，既展现了荒诞的荒诞感，又暗含对权力、家庭关系的讽刺。因此，其核心类型可归为**无厘头喜剧**，并带有**政治讽刺**和**家庭伦理**的元素。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "喜剧"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 18,
+      "question": "2021赛季中超冠军",
+      "reference_answer": [
+        "山东泰山"
+      ],
+      "generated_answer": "2021赛季中超冠军是山东泰山队。根据文档5的明确说明，山东泰山在第10轮至第19轮豪取10连胜，提前三轮锁定冠军，这是历史上第五次获得中超冠军，也是队史第13冠。文档5的表述与文档1中提到的江苏苏宁作为卫冕冠军的信息存在矛盾，但文档5的陈述更为权威，且直接指出山东泰山的夺冠情况。因此，2021赛季中超冠军为山东泰山。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "山东泰山"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 19,
+      "question": "2022年1月5日全国新增确诊病例数？",
+      "reference_answer": [
+        "189"
+      ],
+      "generated_answer": "根据文档5的记载，2022年1月5日0—24时，全国新增确诊病例数为**189例**。其中，境外输入病例57例（如上海、广东等），本土病例132例（如河南、陕西等）。此外，当日无新增死亡病例，新增疑似病例2例（均为境外输入）。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "189"
+      ],
+      "unmatched_items": []
+    }
+  ]
+}

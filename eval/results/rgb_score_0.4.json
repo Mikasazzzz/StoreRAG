@@ -1,0 +1,312 @@
+{
+  "evaluation_method": "reference_surface_match",
+  "note": "该指标仅检查参考答案项的文本覆盖，不代表 RGB 官方准确率，也不能替代语义评估。",
+  "total_samples": 20,
+  "evaluated_samples": 20,
+  "matched_samples": 20,
+  "surface_match_rate": 1.0,
+  "cases": [
+    {
+      "id": 0,
+      "question": "印控克什米尔地区寺庙踩踏事故死亡人数",
+      "reference_answer": [
+        "12人"
+      ],
+      "generated_answer": "根据检索资料，印控查谟和克什米尔地区的瓦希诺德维寺发生踩踏事故，造成**12人死亡、14人受伤**。这一数据在文档1、文档2和文档5中均有明确记载。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "12人"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 1,
+      "question": "RCEP具体包括哪些国家",
+      "reference_answer": [
+        "东盟",
+        "中国",
+        "日本",
+        "韩国",
+        "澳大利亚",
+        "新西兰"
+      ],
+      "generated_answer": "RCEP（区域全面经济伙伴关系协定）的成员国包括东盟十国（缅甸、柬埔寨、老挝、马来西亚、菲律宾、泰国、越南、文莱、新加坡、印尼）以及中国、日本、韩国、澳大利亚、新西兰和印度。这些国家共同参与RCEP，旨在通过削减关税和非关税壁垒，构建16国统一市场的自由贸易协定。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "东盟",
+        "中国",
+        "日本",
+        "韩国",
+        "澳大利亚",
+        "新西兰"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 2,
+      "question": "第七届香港立法会议员宣誓仪式的时间",
+      "reference_answer": [
+        "1月3日"
+      ],
+      "generated_answer": "第七届香港立法会议员宣誓仪式的时间为**2022年1月3日上午11时**。该仪式由香港特区行政长官林郑月娥监誓，宣誓地点位于立法会会议厅，仪式前议员需面向国旗及区旗肃立并同唱国歌，同时这是香港立法会议员首次在国徽下宣誓。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "1月3日"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 3,
+      "question": "首趟RCEP班列的起点？",
+      "reference_answer": [
+        "南宁"
+      ],
+      "generated_answer": "首趟RCEP成员国的国际货运班列的起点是**南宁国际铁路港**。根据文档4的描述，X9101次集装箱班列从南宁国际铁路港发出，这是RCEP生效后中国首趟开往RCEP成员国的国际货运班列。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "南宁"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 4,
+      "question": "香港第七届立法会选举有多少个议席？",
+      "reference_answer": [
+        "90"
+      ],
+      "generated_answer": "香港第七届立法会选举共产生90个议席，其中包括选举委员会选举的40人、功能团体选举的30人和分区直接选举的20人。这一数字在检索资料中明确提及（文档4和文档5）。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "90"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 5,
+      "question": "2021年香港GDP增长了多少？",
+      "reference_answer": [
+        "6.4%"
+      ],
+      "generated_answer": "根据检索资料，2021年香港本地生产总值（GDP）同比增长了6.4%。这一数据在文档1、文档3和文档4中均有明确提及。尽管香港经济在2021年表现强劲，但仍低于2018年水平约2%。不过，香港GDP在全国城市排名中仍位列第六，仅次于上海、北京、深圳、广州和重庆。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "6.4%"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 6,
+      "question": "2021年北京大兴机场年旅客吞吐量",
+      "reference_answer": [
+        "2500万人次"
+      ],
+      "generated_answer": "根据检索资料，2021年北京大兴国际机场的年旅客吞吐量突破**2500万人次**。这一数据在文档1、文档2和文档3中均有明确提及，且未出现其他具体数值。文档4提到的各地区旅客吞吐量分布情况与大兴机场的单独数据无关，因此无法进一步推算其具体数值。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "2500万人次"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 7,
+      "question": "2022年春节档首日票房冠军",
+      "reference_answer": [
+        "长津湖之水门桥"
+      ],
+      "generated_answer": "2022年春节档首日票房冠军是《长津湖之水门桥》，其单日票房达到8.31亿元（含预售），位列春节档票房榜首。这一成绩在文档3和文档4中均有明确提及，其中文档3指出春节档首日票房为14.75亿元，而《长津湖之水门桥》以8.31亿元领跑，文档4则显示该片以6.37亿元位列单日票房前十。需要注意的是，文档2提到的2022年春节档总票房为60.35亿元，但首日票房数据（14.45亿元）与文档3、4中的具体数据一致，因此《长津湖之水门桥》作为首日票房冠军的结论基于可靠资料。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "长津湖之水门桥"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 8,
+      "question": "2022春运开始时间",
+      "reference_answer": [
+        "1月17日"
+      ],
+      "generated_answer": "2022年春运的开始时间为**2022年1月17日**。根据资料明确指出，春运期间的购票时间安排如下：  \n- **春运首日**（1月17日）可购买除夕（1月31日）当日车票，且春运第一天的火车票（1月17日）于**2022年1月3日**开抢。  \n\n因此，2022年春运的开始时间是**2022年1月17日**。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "1月17日"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 9,
+      "question": "2022年春运首日火车票什么时候开售",
+      "reference_answer": [
+        "1月3日"
+      ],
+      "generated_answer": "根据检索资料，2022年春运首日火车票的开售时间为**2022年1月3日**。具体说明如下：\n\n1. **开售时间**：铁路部门在1月3日开始发售春运首日车票（即1月31日除夕当日的车票）。\n2. **预售期**：根据火车票15天预售期安排，1月3日为春运首日车票的发售日，旅客可通过网络和电话购买相关车票。\n3. **特殊安排**：北京铁路部门在1月3日8:00同步开放北京西站售票窗口，提前备足工作人员应对客流高峰。\n\n综上，2022年春运首日火车票的开售时间为**2022年1月3日**。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "1月3日"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 10,
+      "question": "2022年特斯拉交付量",
+      "reference_answer": [
+        [
+          "1313851",
+          "131万"
+        ]
+      ],
+      "generated_answer": "根据提供的资料，2022年特斯拉的全年交付量为**131万辆**，同比增长**40%**。具体数据如下：\n\n- **全年交付量**：131万辆（文档1、文档2）  \n- **第四季度交付量**：40.53万辆（文档1、文档2）  \n- **各车型交付情况**：Model 3和Model Y合计交付124.7万辆（文档2），是支撑特斯拉销量的核心车型。\n\n资料中提到，特斯拉在2022年实现了“产销双破百”（产量和交付量均突破100万辆），但马斯克认为这一成绩仍“离目标（50%的年产能）仍有距离”（文档3）。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        [
+          "1313851",
+          "131万"
+        ]
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 11,
+      "question": "2023年世界人工智能大会在哪举办",
+      "reference_answer": [
+        "上海"
+      ],
+      "generated_answer": "2023年世界人工智能大会将于**7月6日至8日**在上海世博中心及世博展览馆举办，并在浦东张江、徐汇西岸设分会场，同步在闵行等产业集聚区开展同期活动。该会议由国家发展和改革委员会、工业和信息化部等政府部门联合主办。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "上海"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 12,
+      "question": "印度第三艘“歼敌者”级核潜艇下水的时间",
+      "reference_answer": [
+        "2021年11月23日"
+      ],
+      "generated_answer": "印度第三艘“歼敌者”级核潜艇（代号S4）的下水时间为**2021年11月23日**。这一信息在多份资料（如英国《简氏防务周刊》的报道）中均有明确记载，且相关卫星图像显示该潜艇在印度维萨卡帕特南的造船中心下水。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "2021年11月23日"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 13,
+      "question": "美国2021年GDP增长多少",
+      "reference_answer": [
+        "5.7%"
+      ],
+      "generated_answer": "根据检索资料，美国2021年的GDP同比增长率为**5.7%**。这一数据在多个来源中被明确提及，包括文档1、文档2和文档5。其中，文档1指出2021年美国GDP总量首次突破23万亿美元，而文档2进一步确认了全年GDP增长率为5.7%。此外，文档5也提到美国GDP同比增长5.7%，并指出这是自上世纪80年代以来的新高。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "5.7%"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 14,
+      "question": "2021年中国城镇新增就业了多少人",
+      "reference_answer": [
+        "1269万人"
+      ],
+      "generated_answer": "2021年中国城镇新增就业人数为**1269万人**。根据检索资料，这一数据在文档1和文档4中均有明确提及，且文档4进一步补充说明全年城镇调查失业率平均值为5.1%，比上年下降0.5个百分点，进一步验证了城镇新增就业数据的准确性。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "1269万人"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 15,
+      "question": "黑石集团预测2022年美联储将加息几次",
+      "reference_answer": [
+        [
+          "4次",
+          "四次"
+        ]
+      ],
+      "generated_answer": "根据黑石集团的预测，2022年美联储将加息四次。这一预测在多个来源中被提及，包括其发布的“2022年的十大黑天鹅”名单。尽管具体加息时间点（如3月或12月）未明确说明，但市场对加息速度和力度的预测主要基于就业情况和通胀数据，而疫情的影响也会影响这一判断。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        [
+          "4次",
+          "四次"
+        ]
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 16,
+      "question": "2021年中国电影市场总票房是多少？",
+      "reference_answer": [
+        "472.58亿元"
+      ],
+      "generated_answer": "2021年中国电影市场的总票房为**472.58亿元**。这一数据来源于文档4和文档5的明确表述，其中文档4指出“2021年我国电影总票房达472.58亿元，恢复至疫情前的74%”。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "472.58亿元"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 17,
+      "question": "《李茂扮太子》是什么类型的电影",
+      "reference_answer": [
+        "喜剧"
+      ],
+      "generated_answer": "《李茂扮太子》是一部以喜剧为主流的电影，其核心类型可归纳为**无厘头喜剧**。影片通过“小人物与太子撞脸”的设定，结合荒诞的情节和夸张的笑点，形成了独特的喜剧效果。同时，影片也融入了**温情元素**，如角色之间的互动和情感冲突，使喜剧氛围更加丰富。\n\n此外，影片的喜剧风格与《狸猫换太子》类似，但存在一些逻辑问题（如古代人讲现代rap、人物智商不足等），这进一步强化了其无厘头的特质。总体而言，该片以喜剧为核心，通过荒诞情节和角色设定吸引观众，但同时也因过度搞笑而引发争议。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "喜剧"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 18,
+      "question": "2021赛季中超冠军",
+      "reference_answer": [
+        "山东泰山"
+      ],
+      "generated_answer": "2021赛季中超冠军是**山东泰山足球俱乐部**。根据文档2和文档5的明确说明，山东泰山队在2021赛季中超联赛中豪取10连胜，提前三轮锁定冠军，并且历史上第五次获得中超冠军（第13冠）。文档1提到的“上赛季的中超冠军”可能指2020赛季，而2021赛季的冠军为山东泰山。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "山东泰山"
+      ],
+      "unmatched_items": []
+    },
+    {
+      "id": 19,
+      "question": "2022年1月5日全国新增确诊病例数？",
+      "reference_answer": [
+        "189"
+      ],
+      "generated_answer": "根据提供的检索资料，2023年1月5日全国新增确诊病例数为189例（文档2、文档4、文档5）。然而，资料中未明确提及2022年1月5日的具体数据。所有相关记录均指向2023年1月5日的疫情情况，且未提供2022年1月5日的新增病例数。因此，无法从现有资料中获取2022年1月5日的准确数据。",
+      "status": "evaluated",
+      "surface_match": true,
+      "matched_items": [
+        "189"
+      ],
+      "unmatched_items": []
+    }
+  ]
+}

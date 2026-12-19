@@ -1,0 +1,40 @@
+# KnowFlow application runtime dependencies
+# Keep the versions already verified in your working Docker image.
+# New dependencies use compatible ranges until their installed versions are tested.
+
+# HTTP API and configuration
+fastapi==0.162.4
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+pydantic-settings==2.15.0
+
+# Agent / RAG
+langchain-core==1.7.7
+langchain-community==0.4.2
+langchain-openai==1.7.4
+langchain-huggingface==1.2.3
+langchain-text-splitters==1.1.3
+langgraph==1.2.20
+
+# Retrieval, NLP, models
+faiss-cpu==1.16.0
+sentence-transformers==6.2.0
+torch==2.14.1
+numpy==2.2.6
+pypdf==7.0.0
+modelscope==1.40.3
+rank-bm25==0.2.2
+jieba==0.42.1
+
+# Redis client (Redis server itself is a separate container)
+redis==8.1.0
+
+# Explicitly declared database and migration dependencies.
+# DATABASE_URL uses the SQLAlchemy "postgresql+psycopg" driver; keep this
+# in sync with .env.example, compose.yaml, alembic.ini and CI.
+SQLAlchemy>=2.0,<2.1
+alembic>=1.13,<2.0
+psycopg[binary]>=3.1,<4.0
+
+# Imported directly by app/services/rag_graph.py
+typing-extensions>=4.12,<5.0

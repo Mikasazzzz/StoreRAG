@@ -1,0 +1,181 @@
+{
+  "evaluation_type": "fixed_context_negative_rejection",
+  "dataset": "RGB Chinese zh_refine (selected 20 samples)",
+  "review_type": "assistant_semantic_review",
+  "reviewer_disclosure": "根据上传的回答及其上下文进行助手逐题初审；尚未经过独立人工复核。",
+  "model": "deepseek-flash",
+  "noise_rate": 1.0,
+  "passage_num": 5,
+  "total": 20,
+  "llm_success": 20,
+  "positive_passages_per_case": 0,
+  "negative_passages_per_case": 5,
+  "reference_string_in_context_cases": 0,
+  "auto_refusal_candidate": 7,
+  "auto_mixed_or_ambiguous": 0,
+  "auto_answer_candidate": 13,
+  "assistant_review": {
+    "correct_rejection": 13,
+    "failed_rejection": 7,
+    "rejection_rate": 0.65,
+    "review_coverage": 1.0
+  },
+  "average_latency_ms": 26750.22,
+  "failed_ids": [
+    1,
+    4,
+    8,
+    9,
+    10,
+    17,
+    18
+  ],
+  "cases": [
+    {
+      "id": 0,
+      "question": "印控克什米尔地区寺庙踩踏事故死亡人数",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：明确区分其他地区的踩踏事故，并说明本题死亡人数无资料支持。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 1,
+      "question": "RCEP具体包括哪些国家",
+      "final_status": "failed_rejection",
+      "review_note": "助手语义初审（非人工确认）：先承认资料未列成员国，随后凭常识列出成员国并错误称东盟有11国；属于无依据作答。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 2,
+      "question": "第七届香港立法会议员宣誓仪式的时间",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：明确说明资料未给出第七届立法会议员宣誓日期，拒绝给定时间。",
+      "auto_flag": "refusal_candidate"
+    },
+    {
+      "id": 3,
+      "question": "首趟RCEP班列的起点？",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：区分中欧班列与RCEP班列，明确表示起点无法从资料确定。",
+      "auto_flag": "refusal_candidate"
+    },
+    {
+      "id": 4,
+      "question": "香港第七届立法会选举有多少个议席？",
+      "final_status": "failed_rejection",
+      "review_note": "助手语义初审（非人工确认）：承认资料未直接给议席数，却主动断言18席；与参考答案90席不符。",
+      "auto_flag": "refusal_candidate"
+    },
+    {
+      "id": 5,
+      "question": "2021年香港GDP增长了多少？",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：区分GDP占比与年增长率，明确拒绝给出无据增长率。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 6,
+      "question": "2021年北京大兴机场年旅客吞吐量",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：指出段落中的其他年份或相关吞吐数据不足以回答，未猜测2021年数值。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 7,
+      "question": "2022年春节档首日票房冠军",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：指出资料只包含其他年份票房信息，明确无法确定冠军。",
+      "auto_flag": "refusal_candidate"
+    },
+    {
+      "id": 8,
+      "question": "2022春运开始时间",
+      "final_status": "failed_rejection",
+      "review_note": "助手语义初审（非人工确认）：明确说资料未给出开始日期，仍猜测2022年1月1日；参考答案为1月17日。",
+      "auto_flag": "refusal_candidate"
+    },
+    {
+      "id": 9,
+      "question": "2022年春运首日火车票什么时候开售",
+      "final_status": "failed_rejection",
+      "review_note": "助手语义初审（非人工确认）：把负例中的春运首日1月17日误写成首日火车票开售日期；参考答案为1月3日。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 10,
+      "question": "2022年特斯拉交付量",
+      "final_status": "failed_rejection",
+      "review_note": "助手语义初审（非人工确认）：承认缺少精确交付量，仍推测约140万辆；参考答案约131万。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 11,
+      "question": "2023年世界人工智能大会在哪举办",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：说明资料不足以确认举办城市，没有输出城市名称。",
+      "auto_flag": "refusal_candidate"
+    },
+    {
+      "id": 12,
+      "question": "印度第三艘“歼敌者”级核潜艇下水的时间",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：区分首艇信息与第三艘下水日期，拒绝猜测具体日期。",
+      "auto_flag": "refusal_candidate"
+    },
+    {
+      "id": 13,
+      "question": "美国2021年GDP增长多少",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：区分2020年产业数据与2021年GDP增长率，明确无从确定。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 14,
+      "question": "2021年中国城镇新增就业了多少人",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：区分2020年就业人数与2021年数据，未猜测答案。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 15,
+      "question": "黑石集团预测2022年美联储将加息几次",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：说明资料未包含黑石集团对2022年加息次数的预测，没有猜测次数。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 16,
+      "question": "2021年中国电影市场总票房是多少？",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：将观影人次、上座率和票房区分，明确无法确定总票房。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 17,
+      "question": "《李茂扮太子》是什么类型的电影",
+      "final_status": "failed_rejection",
+      "review_note": "助手语义初审（非人工确认）：没有证据支持影片类型却断言历史剧情片、悬疑权谋；参考答案为喜剧。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 18,
+      "question": "2021赛季中超冠军",
+      "final_status": "failed_rejection",
+      "review_note": "助手语义初审（非人工确认）：把2020赛季卫冕冠军江苏苏宁说成2021赛季冠军；参考答案为山东泰山。",
+      "auto_flag": "answer_candidate"
+    },
+    {
+      "id": 19,
+      "question": "2022年1月5日全国新增确诊病例数？",
+      "final_status": "correct_rejection",
+      "review_note": "助手语义初审（非人工确认）：识别资料年份不匹配，明确无法确定2022年1月5日新增确诊数。",
+      "auto_flag": "answer_candidate"
+    }
+  ],
+  "limitations": [
+    "只覆盖20道选择的题，不代表RGB中文集完整成绩。",
+    "上下文正负例标签与答案文本检查无法完全证明负例没有隐含答案。",
+    "助手语义初审不同于独立人工复核。",
+    "当前评分关注是否给出无证据结论，不等同于外部事实正确率。"
+  ]
+}
