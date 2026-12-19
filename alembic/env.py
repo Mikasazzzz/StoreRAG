@@ -1,16 +1,22 @@
 # 告诉 Alembic 如何获取数据库连接和 ORM 模型结构。
 
+import sys
 from logging.config import fileConfig
+from pathlib import Path
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
 
-from app.core.config import get_settings
-from app.db.base import Base
-from app.models.document import Document
+# Alembic 的 prepend_sys_path 相对 script_location（alembic/）解析，
+# 不会把仓库根目录加入 sys.path。显式加入，确保 CI 等干净环境中
+# `from app.models...` 可导入（否则报 ModuleNotFoundError）。
+_project_root = str(Path(__file__).resolve().parents[1])
+if _project_root not in sys.path:
+    sys.path.insert(0, _project_root)
 
+from app.core.config import get_settings
 from app.db.base import Base
 from app.models.document import Document
 from app.models.identity import Organization, User, Membership
