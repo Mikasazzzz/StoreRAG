@@ -23,6 +23,10 @@ from langchain_core.callbacks import BaseCallbackHandler
 
 TRACE_ID_PATTERN = r"^[A-Za-z0-9._-]{8,128}$"
 
+# 查询方法用哨兵区分「未指定组织（返回全部，仅内部/测试使用）」
+# 与「组织哈希为 None（未关联组织的请求）」。
+_UNSET = object()
+
 
 @dataclass
 class TraceSpan:
@@ -67,6 +71,7 @@ class TraceRecord:
     path: str
     started_at: float
     actor_hash: str | None = None
+    organization_hash: str | None = None
     conversation_id: str | None = None
     status_code: int | None = None
     status: str = "in_progress"
@@ -93,6 +98,7 @@ class TraceRecord:
             "duration_ms": self.duration_ms,
             "error_type": self.error_type,
             "actor_hash": self.actor_hash,
+            "organization_hash": self.organization_hash,
             "conversation_id": self.conversation_id,
             "llm_calls": self.llm_calls,
             "prompt_tokens": self.prompt_tokens,
@@ -110,6 +116,26 @@ class TraceRecord:
                 for span in self.spans
             ]
         return result
+
+
+@dataclass
+class _OrgMetrics:
+    """单个组织（或匿名请求）的聚合指标。"""
+
+    in_progress: int = 0
+    requests_total: int = 0
+    request_errors: int = 0
+    duration_total_ms: float = 0.0
+    llm_calls: int = 0
+    llm_errors: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    estimated_cost: float = 0.0
+    span_total: int = 0
+    span_errors: int = 0
+    endpoint_requests: Counter = field(
+        default_factory=Counter
+    )
 
 
 @dataclass(frozen=True)
@@ -384,19 +410,21 @@ class ObservabilityService:
         self._recent = deque(maxlen=max_recent_traces)
         self._by_id: dict[str, TraceRecord] = {}
         self._lock = Lock()
-        self._in_progress = 0
-        self._requests_total = 0
-        self._request_errors = 0
-        self._duration_total_ms = 0.0
-        self._llm_calls = 0
-        self._llm_errors = 0
-        self._prompt_tokens = 0
-        self._completion_tokens = 0
-        self._estimated_cost = 0.0
-        self._span_total = 0
-        self._span_errors = 0
-        self._endpoint_requests = Counter()
+        # 聚合指标按组织哈希分桶；None 表示无组织归属的请求。
+        self._stats: dict[str | None, _OrgMetrics] = {}
         self.llm_callback = LLMTraceCallbackHandler(self)
+
+    def _stats_for(
+        self,
+        organization_hash: str | None,
+    ) -> _OrgMetrics:
+        """返回指定组织的累加桶（调用方需持有 self._lock）。"""
+
+        stats = self._stats.get(organization_hash)
+        if stats is None:
+            stats = _OrgMetrics()
+            self._stats[organization_hash] = stats
+        return stats
 
     def should_trace(self, path: str) -> bool:
         return (
@@ -428,6 +456,18 @@ class ObservabilityService:
             actor_id.encode("utf-8")
         ).hexdigest()[:16]
 
+    @staticmethod
+    def organization_hash(
+        organization_id: str | None,
+    ) -> str | None:
+        """把组织 ID 转成不可逆的短哈希，用于 Trace 归属标记。"""
+
+        if not organization_id:
+            return None
+        return sha256(
+            organization_id.encode("utf-8")
+        ).hexdigest()[:16]
+
     def start_trace(
         self,
         *,
@@ -435,6 +475,7 @@ class ObservabilityService:
         path: str,
         trace_id: str | None = None,
         actor_id: str | None = None,
+        organization_id: str | None = None,
     ) -> ActiveTrace:
         record = TraceRecord(
             trace_id=self.normalize_trace_id(trace_id),
@@ -442,9 +483,14 @@ class ObservabilityService:
             path=path,
             started_at=perf_counter(),
             actor_hash=self._actor_hash(actor_id),
+            organization_hash=self.organization_hash(
+                organization_id
+            ),
         )
         with self._lock:
-            self._in_progress += 1
+            self._stats_for(
+                record.organization_hash
+            ).in_progress += 1
         return ActiveTrace(record=record, service=self)
 
     def finish_trace(
@@ -471,15 +517,18 @@ class ObservabilityService:
         )
 
         with self._lock:
-            self._in_progress = max(
-                0,
-                self._in_progress - 1,
+            stats = self._stats_for(
+                record.organization_hash
             )
-            self._requests_total += 1
-            self._duration_total_ms += record.duration_ms
+            stats.in_progress = max(
+                0,
+                stats.in_progress - 1,
+            )
+            stats.requests_total += 1
+            stats.duration_total_ms += record.duration_ms
             if record.status == "error":
-                self._request_errors += 1
-            self._endpoint_requests[
+                stats.request_errors += 1
+            stats.endpoint_requests[
                 (
                     record.method,
                     record.path,
@@ -501,9 +550,12 @@ class ObservabilityService:
         with self._lock:
             if len(record.spans) < self.max_spans_per_trace:
                 record.spans.append(span)
-            self._span_total += 1
+            stats = self._stats_for(
+                record.organization_hash
+            )
+            stats.span_total += 1
             if span.status == "error":
-                self._span_errors += 1
+                stats.span_errors += 1
 
     def annotate(
         self,
@@ -534,11 +586,16 @@ class ObservabilityService:
         )
 
         with self._lock:
-            self._llm_calls += 1
-            self._prompt_tokens += prompt_tokens
-            self._completion_tokens += completion_tokens
-            self._estimated_cost += cost
             trace = current_trace()
+            stats = self._stats_for(
+                trace.organization_hash
+                if trace is not None
+                else None
+            )
+            stats.llm_calls += 1
+            stats.prompt_tokens += prompt_tokens
+            stats.completion_tokens += completion_tokens
+            stats.estimated_cost += cost
             if trace is not None:
                 trace.llm_calls += 1
                 trace.prompt_tokens += prompt_tokens
@@ -549,7 +606,12 @@ class ObservabilityService:
 
     def record_llm_error(self, error_type: str) -> None:
         with self._lock:
-            self._llm_errors += 1
+            trace = current_trace()
+            self._stats_for(
+                trace.organization_hash
+                if trace is not None
+                else None
+            ).llm_errors += 1
         trace = current_trace()
         if trace is not None:
             span = TraceSpan(
@@ -563,18 +625,73 @@ class ObservabilityService:
             )
             self.add_span(trace, span)
 
-    def get_trace(self, trace_id: str) -> dict | None:
+    def _merged_stats(self) -> _OrgMetrics:
+        """合并所有组织桶（调用方需持有 self._lock）。"""
+
+        merged = _OrgMetrics()
+        for stats in self._stats.values():
+            merged.in_progress += stats.in_progress
+            merged.requests_total += stats.requests_total
+            merged.request_errors += stats.request_errors
+            merged.duration_total_ms += (
+                stats.duration_total_ms
+            )
+            merged.llm_calls += stats.llm_calls
+            merged.llm_errors += stats.llm_errors
+            merged.prompt_tokens += stats.prompt_tokens
+            merged.completion_tokens += (
+                stats.completion_tokens
+            )
+            merged.estimated_cost += stats.estimated_cost
+            merged.span_total += stats.span_total
+            merged.span_errors += stats.span_errors
+            merged.endpoint_requests.update(
+                stats.endpoint_requests
+            )
+        return merged
+
+    def _matches_org(
+        self,
+        record: TraceRecord,
+        organization_id: str | object,
+    ) -> bool:
+        """判断 Trace 是否属于指定组织。
+
+        _UNSET 表示内部/测试调用，不做过滤。API 层总是传入
+        明确的组织 ID，因此匿名归属（None）不会被管理员读到。
+        """
+
+        if organization_id is _UNSET:
+            return True
+        return record.organization_hash == (
+            self.organization_hash(organization_id)
+        )
+
+    def get_trace(
+        self,
+        trace_id: str,
+        organization_id: str | object = _UNSET,
+    ) -> dict | None:
         with self._lock:
             record = self._by_id.get(trace_id)
-            return (
-                record.as_dict()
-                if record is not None
-                else None
-            )
+            if record is None or not self._matches_org(
+                record,
+                organization_id,
+            ):
+                return None
+            return record.as_dict()
 
-    def recent_traces(self, limit: int = 20) -> list[dict]:
+    def recent_traces(
+        self,
+        limit: int = 20,
+        organization_id: str | object = _UNSET,
+    ) -> list[dict]:
         with self._lock:
-            records = list(self._recent)[:limit]
+            records = [
+                record
+                for record in self._recent
+                if self._matches_org(record, organization_id)
+            ][:limit]
         return [
             record.as_dict(include_spans=False)
             for record in records
@@ -594,9 +711,28 @@ class ObservabilityService:
         )
         return round(ordered[index], 2)
 
-    def summary(self, limit: int = 20) -> dict:
+    def summary(
+        self,
+        limit: int = 20,
+        organization_id: str | object = _UNSET,
+    ) -> dict:
         with self._lock:
-            recent = list(self._recent)
+            if organization_id is _UNSET:
+                stats = self._merged_stats()
+                recent = list(self._recent)
+            else:
+                org_hash = self.organization_hash(
+                    organization_id
+                )
+                stats = self._stats.get(
+                    org_hash,
+                    _OrgMetrics(),
+                )
+                recent = [
+                    record
+                    for record in self._recent
+                    if record.organization_hash == org_hash
+                ]
             durations = [
                 record.duration_ms
                 for record in recent[:max(limit, 1)]
@@ -614,21 +750,23 @@ class ObservabilityService:
                     path,
                     status,
                 ), count in sorted(
-                    self._endpoint_requests.items()
+                    stats.endpoint_requests.items()
                 )
             ]
             data = {
                 "enabled": self.enabled,
                 "source": "process",
-                "requests_total": self._requests_total,
-                "requests_in_progress": self._in_progress,
-                "request_errors_total": self._request_errors,
+                "requests_total": stats.requests_total,
+                "requests_in_progress": stats.in_progress,
+                "request_errors_total": (
+                    stats.request_errors
+                ),
                 "average_latency_ms": round(
-                    self._duration_total_ms
-                    / self._requests_total,
+                    stats.duration_total_ms
+                    / stats.requests_total,
                     2,
                 )
-                if self._requests_total
+                if stats.requests_total
                 else 0.0,
                 "p50_latency_ms": self._percentile(
                     durations,
@@ -638,29 +776,40 @@ class ObservabilityService:
                     durations,
                     0.95,
                 ),
-                "llm_calls_total": self._llm_calls,
-                "llm_errors_total": self._llm_errors,
-                "prompt_tokens_total": self._prompt_tokens,
+                "llm_calls_total": stats.llm_calls,
+                "llm_errors_total": stats.llm_errors,
+                "prompt_tokens_total": (
+                    stats.prompt_tokens
+                ),
                 "completion_tokens_total": (
-                    self._completion_tokens
+                    stats.completion_tokens
                 ),
                 "total_tokens": (
-                    self._prompt_tokens
-                    + self._completion_tokens
+                    stats.prompt_tokens
+                    + stats.completion_tokens
                 ),
                 "estimated_cost_usd": round(
-                    self._estimated_cost,
+                    stats.estimated_cost,
                     8,
                 ),
-                "span_total": self._span_total,
-                "span_errors_total": self._span_errors,
+                "span_total": stats.span_total,
+                "span_errors_total": stats.span_errors,
                 "endpoint_requests": endpoint_requests,
             }
-        data["recent_traces"] = self.recent_traces(limit)
+            data["recent_traces"] = [
+                record.as_dict(include_spans=False)
+                for record in recent[:limit]
+            ]
         return data
 
-    def prometheus_text(self) -> str:
-        snapshot = self.summary(limit=1)
+    def prometheus_text(
+        self,
+        organization_id: str | object = _UNSET,
+    ) -> str:
+        snapshot = self.summary(
+            limit=1,
+            organization_id=organization_id,
+        )
         lines = [
             "# HELP knowflow_http_requests_total Total HTTP requests.",
             "# TYPE knowflow_http_requests_total counter",

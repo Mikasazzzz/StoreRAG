@@ -166,6 +166,7 @@ def test_observability_api_exposes_trace_and_metrics():
         method="GET",
         path="/api/v1/search",
         trace_id="trace-api-0001",
+        organization_id="org-1",
     )
     service.finish_trace(
         active.record,
@@ -282,3 +283,179 @@ def test_agent_graph_nodes_are_recorded_as_spans():
     ]
     assert "agent.intent_router" in names
     assert "agent.direct_response" in names
+
+
+def _trace_for(service, trace_id, organization_id):
+    active = service.start_trace(
+        method="GET",
+        path="/api/v1/search",
+        trace_id=trace_id,
+        organization_id=organization_id,
+    )
+    service.finish_trace(active.record, status_code=200)
+    return active
+
+
+def test_service_scopes_traces_and_metrics_by_organization():
+    """每个组织只能读到自己的 Trace 与聚合指标。"""
+
+    service = ObservabilityService()
+    org_a = _trace_for(service, "scope-a-0001", "org-a")
+    _trace_for(service, "scope-b-0001", "org-b")
+    _trace_for(service, "scope-b-0002", "org-b")
+    # 匿名请求（无组织归属）
+    _trace_for(service, "scope-anon-001", None)
+
+    # 详情查询：跨组织返回 None
+    assert (
+        service.get_trace(
+            "scope-a-0001", organization_id="org-a"
+        )["trace_id"]
+        == "scope-a-0001"
+    )
+    assert (
+        service.get_trace(
+            "scope-a-0001", organization_id="org-b"
+        )
+        is None
+    )
+    assert (
+        service.get_trace(
+            "scope-anon-001", organization_id="org-a"
+        )
+        is None
+    )
+
+    # 列表查询：只返回本组织
+    a_traces = service.recent_traces(
+        organization_id="org-a"
+    )
+    b_traces = service.recent_traces(
+        organization_id="org-b"
+    )
+    assert [t["trace_id"] for t in a_traces] == [
+        "scope-a-0001"
+    ]
+    assert {t["trace_id"] for t in b_traces} == {
+        "scope-b-0001",
+        "scope-b-0002",
+    }
+
+    # 聚合指标：org-b 请求数为 2，org-a 为 1
+    assert (
+        service.summary(organization_id="org-b")[
+            "requests_total"
+        ]
+        == 2
+    )
+    assert (
+        service.summary(organization_id="org-a")[
+            "requests_total"
+        ]
+        == 1
+    )
+    # 内部聚合仍为全部 4 条
+    assert service.summary()["requests_total"] == 4
+    # Prometheus 按组织输出
+    assert (
+        "knowflow_http_requests_total 2"
+        in service.prometheus_text(organization_id="org-b")
+    )
+    assert (
+        "knowflow_http_requests_total 1"
+        in service.prometheus_text(organization_id="org-a")
+    )
+
+
+def test_observability_api_isolates_organizations():
+    """管理员 A 无法读取组织 B 的 Trace。"""
+
+    service = ObservabilityService()
+    _trace_for(service, "api-org-a-0001", "org-a")
+    _trace_for(service, "api-org-b-0001", "org-b")
+
+    app = FastAPI()
+    app.state.observability_service = service
+    app.include_router(observability_router)
+    app.dependency_overrides[get_current_principal] = (
+        lambda: Principal(
+            user_id="admin-a",
+            organization_id="org-a",
+            role=Role.ADMIN,
+        )
+    )
+
+    with TestClient(app) as client:
+        summary = client.get(
+            "/api/v1/observability/summary"
+        ).json()
+        a_trace = client.get(
+            "/api/v1/observability/traces/api-org-a-0001"
+        )
+        b_trace = client.get(
+            "/api/v1/observability/traces/api-org-b-0001"
+        )
+        listing = client.get(
+            "/api/v1/observability/traces"
+        ).json()
+        metrics = client.get("/metrics").text
+
+    assert summary["requests_total"] == 1
+    assert a_trace.status_code == 200
+    assert b_trace.status_code == 404
+    assert [t["trace_id"] for t in listing] == [
+        "api-org-a-0001"
+    ]
+    assert "knowflow_http_requests_total 1" in metrics
+
+
+def test_middleware_tags_trace_with_verified_org_from_jwt():
+    """中间件从已验签 JWT 提取组织，伪造令牌按匿名处理。"""
+
+    from app.core.config import get_settings
+    from app.security.auth import create_access_token
+
+    service = ObservabilityService()
+    app = FastAPI()
+    app.state.observability_service = service
+    app.add_middleware(ObservabilityMiddleware)
+
+    @app.get("/probe")
+    def probe():
+        return {"ok": True}
+
+    token = create_access_token(
+        user_id="user-1",
+        organization_id="org-token",
+        auth_version=1,
+        settings=get_settings(),
+    )
+    with TestClient(app) as client:
+        client.get(
+            "/probe",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        client.get(
+            "/probe",
+            headers={
+                "Authorization": "Bearer forged.invalid.token"
+            },
+        )
+
+    traces = service.recent_traces()
+    tagged = [
+        t
+        for t in traces
+        if t["organization_hash"]
+        == ObservabilityService.organization_hash(
+            "org-token"
+        )
+    ]
+    assert len(tagged) == 1
+    # 伪造令牌对应的 Trace 为匿名归属
+    anonymous = [
+        t
+        for t in traces
+        if t["organization_hash"] is None
+    ]
+    assert len(anonymous) == 1

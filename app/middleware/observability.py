@@ -1,13 +1,36 @@
 """HTTP 请求级 Trace 中间件。"""
 
+from jwt.exceptions import InvalidTokenError
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 
+from app.security.auth import decode_access_token
 from app.services.observability_service import (
     ObservabilityService,
     reset_active_trace,
     set_active_trace,
 )
+
+
+def _organization_id_from_request(
+    request: Request,
+) -> str | None:
+    """从已验签的 JWT 提取组织 ID；无效令牌按匿名处理。
+
+    中间件运行在依赖鉴权之前，必须自行验签，绝不能信任未
+    验证的声明，否则攻击者可伪造 org_id 污染 Trace 归属。
+    """
+
+    header = request.headers.get("authorization", "")
+    if not header.lower().startswith("bearer "):
+        return None
+    token = header.split(None, 1)[1]
+    try:
+        claims = decode_access_token(token)
+    except (InvalidTokenError, RuntimeError, ValueError):
+        return None
+    org_id = claims.get("org_id")
+    return org_id if isinstance(org_id, str) else None
 
 
 class ObservabilityMiddleware(BaseHTTPMiddleware):
@@ -29,6 +52,9 @@ class ObservabilityMiddleware(BaseHTTPMiddleware):
             path=request.url.path,
             trace_id=request.headers.get("x-request-id"),
             actor_id=request.headers.get("x-knowflow-user"),
+            organization_id=_organization_id_from_request(
+                request
+            ),
         )
         token = set_active_trace(active)
 

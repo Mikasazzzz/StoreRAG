@@ -602,9 +602,9 @@ npm run build
 - 前端使用 `npm run build` 生成 `dist/`。生产静态服务需提供 SPA 路由回退；SSE 路径须关闭响应缓冲，设置合理超时。
 - 使用持久化 PostgreSQL、Redis、上传文件及 FAISS 索引目录；启用图谱时同时备份 Neo4j。
 - `staging` / `production` 的写工具配置存在可信代理校验要求，应结合当前 JWT 路径完成安全配置审查，不应只为通过校验而打开可信代理选项。
-- `/metrics`、Trace 和管理接口已要求管理员 JWT，仍建议配合网络隔离与访问控制。默认本地配置不可直接视为生产安全配置。
+- `/metrics`、Trace 和管理接口已要求管理员 JWT，并**按组织隔离**：管理员只能查看本组织的 Trace 与聚合指标，跨组织查询返回 404；匿名请求（未验签身份）的 Trace 归属为空，不会出现在任何组织的监控结果中。仍建议配合网络隔离与访问控制，默认本地配置不可直接视为生产安全配置。
 
-仓库包含 `Dockerfile`、`compose.yaml` 和 `.github/workflows/test-gate.yml`（Python 3.10 / 3.11 矩阵、PostgreSQL 服务、测试门禁），可用于本地容器化与持续测试；线上部署与更大规模端到端评估尚未验证。
+仓库包含 `Dockerfile`、`compose.yaml` 和 `.github/workflows/test-gate.yml`（Python 3.10 / 3.11 矩阵、PostgreSQL 服务、测试门禁，以及独立的前端 typecheck / 单测 / 生产构建 job），可用于本地容器化与持续测试；可用 `docker compose config` 校验编排语法、`python -m scripts.validate_deployment` 校验部署档位。线上部署与更大规模端到端评估尚未验证。
 
 ## 已知限制与 Roadmap
 
@@ -613,7 +613,7 @@ npm run build
 | 待完善 | 将自动 Hybrid / Graph 路由接入当前 ACL 版 LangGraph；目前 `auto` 走普通检索 |
 | 待完善 | 完整 Agentic RAG 的流式工作流，兼顾证据检查与首字延迟 |
 | 待完善 | 流式期间权限撤销与 Token 输出的安全边界；末尾权限复核无法撤回已发送 Token |
-| 待完善 | Trace 按组织隔离；监控接口已要求管理员 JWT，前端管理员入口限制不能代替 API 授权 |
+| 已实现 | Trace 与 Prometheus 指标按组织隔离，监控接口要求管理员 JWT；前端管理员入口限制不能代替 API 授权 |
 | 待完善 | 统一直接删除与受控删除入口，扩展审计至登录、成员管理、ACL 变更 |
 | 待完善 | ACL 感知的检索缓存；当前授权检索链路避免复用原全局缓存 |
 | 待优化 | FAISS 授权候选获取、BM25 授权索引构建及 CPU Reranker 延迟 |

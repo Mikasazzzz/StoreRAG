@@ -9,6 +9,7 @@ from app.schemas.observability import (
     TraceResponse,
 )
 from app.security.dependencies import get_admin_principal
+from app.security.policies import Principal
 from app.services.observability_service import ObservabilityService
 
 
@@ -29,10 +30,14 @@ def observability_summary(
     service: ObservabilityService = Depends(
         get_observability_service
     ),
+    principal: Principal = Depends(get_admin_principal),
 ):
-    """返回进程内延迟、Token、错误和最近 Trace 汇总。"""
+    """返回本组织的延迟、Token、错误和最近 Trace 汇总。"""
 
-    return service.summary(limit=limit)
+    return service.summary(
+        limit=limit,
+        organization_id=principal.organization_id,
+    )
 
 
 @router.get(
@@ -44,10 +49,14 @@ def recent_traces(
     service: ObservabilityService = Depends(
         get_observability_service
     ),
+    principal: Principal = Depends(get_admin_principal),
 ):
-    """返回最近请求的摘要，不包含问题或回答正文。"""
+    """返回本组织最近请求的摘要，不包含问题或回答正文。"""
 
-    return service.recent_traces(limit=limit)
+    return service.recent_traces(
+        limit=limit,
+        organization_id=principal.organization_id,
+    )
 
 
 @router.get(
@@ -59,14 +68,18 @@ def trace_detail(
     service: ObservabilityService = Depends(
         get_observability_service
     ),
+    principal: Principal = Depends(get_admin_principal),
 ):
-    """查询某个请求的节点级耗时。"""
+    """查询本组织某个请求的节点级耗时。"""
 
-    trace = service.get_trace(trace_id)
+    trace = service.get_trace(
+        trace_id,
+        organization_id=principal.organization_id,
+    )
     if trace is None:
         raise HTTPException(
             status_code=404,
-            detail="Trace 不存在或已超出进程保留窗口",
+            detail="Trace 不存在、无权访问或已超出进程保留窗口",
         )
     return trace
 
@@ -80,10 +93,13 @@ def prometheus_metrics(
     service: ObservabilityService = Depends(
         get_observability_service
     ),
+    principal: Principal = Depends(get_admin_principal),
 ):
-    """输出 Prometheus text exposition 格式指标。"""
+    """输出本组织 Prometheus text exposition 格式指标。"""
 
     return PlainTextResponse(
-        service.prometheus_text(),
+        service.prometheus_text(
+            organization_id=principal.organization_id
+        ),
         media_type="text/plain; version=0.0.4",
     )
