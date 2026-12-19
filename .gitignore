@@ -17,7 +17,8 @@ __pycache__/
 
 # Local data and model weights
 data/
-models/
+# 只忽略仓库根目录的模型权重目录，不能误伤 app/models/ 源码包。
+/models/
 
 log.md
 
