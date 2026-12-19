@@ -53,6 +53,10 @@ class LifespanReuseTests(unittest.IsolatedAsyncioTestCase):
                 "app.main.ConversationMemoryService",
                 return_value=fake_conversation_memory_service,
             ),
+            # lifespan 启动时会执行数据库恢复任务；此测试只验证服务
+            # 装配，不应依赖真实 PostgreSQL 连接与迁移后的 schema。
+            patch("app.main.DocumentReconciliationService"),
+            patch("app.main.run_in_threadpool"),
         ):
             async with lifespan(app):
                 faiss_service = app.state.faiss_service
